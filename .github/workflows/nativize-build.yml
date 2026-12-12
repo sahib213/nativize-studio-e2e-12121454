@@ -1,7 +1,7 @@
 name: Nativize Build
 
-# Manual trigger so builds don't fire on every push. Run it from the
-# Actions tab once your web build + Capacitor config are committed.
+# Runs only when Nativize Studio updates nativize/build. Your own
+# branches don't trigger it. You can also start it from the Actions tab.
 on:
   workflow_dispatch:
   push:
