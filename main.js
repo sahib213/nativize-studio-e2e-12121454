@@ -1,1 +1,1 @@
-document.getElementById("v").textContent = "Disposable Nativize Studio test app, release 2";
+document.getElementById("v").textContent = "Disposable Nativize Studio test app, release 3";
