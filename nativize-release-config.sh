@@ -6,7 +6,7 @@ VERSION='1.0.0'
 fail() { echo "::error title=$1::$2"; exit 1; }
 
 if [ "${1:-}" = ios ]; then
-  BUILD='4'
+  BUILD='5'
   PROJECT=ios/App/App.xcodeproj/project.pbxproj
   [ -f "$PROJECT" ] || fail 'iOS project' 'ios/App/App.xcodeproj was not found.'
   if ! grep -Fq "PRODUCT_BUNDLE_IDENTIFIER = $APP_ID;" "$PROJECT" && ! grep -Fq "PRODUCT_BUNDLE_IDENTIFIER = \"$APP_ID\";" "$PROJECT"; then
@@ -19,7 +19,7 @@ if [ "${1:-}" = ios ]; then
     /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD" "$PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string $BUILD" "$PLIST"
   fi
 elif [ "${1:-}" = android ]; then
-  BUILD='4'
+  BUILD='5'
   GRADLE=android/app/build.gradle
   [ -f "$GRADLE" ] || GRADLE=android/app/build.gradle.kts
   [ -f "$GRADLE" ] || fail 'Android project' 'android/app/build.gradle was not found.'
