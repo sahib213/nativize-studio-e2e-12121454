@@ -37,12 +37,14 @@ bash ./nativize-patch-android.sh
 
 echo '==> Syncing web assets + native config'
 npx cap sync
+node nativize-safe-area.mjs
 
 
 echo '==> Applying native permissions'
 bash ./nativize-permissions.sh
 
 
+node nativize-phone.mjs
 
 echo '==> Done. Open native projects with:'
 echo '      npx cap open ios       # needs Xcode'

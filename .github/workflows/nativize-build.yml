@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: |
           npm ci --legacy-peer-deps || npm install --legacy-peer-deps
-          npm install --no-save --legacy-peer-deps typescript @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/splash-screen@^8
+          npm install --save --package-lock=false --legacy-peer-deps typescript @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/splash-screen@^8
       - name: Build web app
         shell: bash
         run: |
@@ -49,6 +49,7 @@ jobs:
           npx cap sync android
 
           bash ./nativize-permissions.sh
+          node nativize-phone.mjs android
 
       - name: Check app identity and version
         run: bash ./nativize-release-config.sh android
@@ -85,7 +86,7 @@ jobs:
       - name: Install dependencies
         run: |
           npm ci --legacy-peer-deps || npm install --legacy-peer-deps
-          npm install --no-save --legacy-peer-deps typescript @capacitor/core@^8 @capacitor/cli@^8 @capacitor/ios@^8 @capacitor/splash-screen@^8
+          npm install --save --package-lock=false --legacy-peer-deps typescript @capacitor/core@^8 @capacitor/cli@^8 @capacitor/ios@^8 @capacitor/splash-screen@^8
       - name: Build web app
         shell: bash
         run: |
@@ -111,9 +112,11 @@ jobs:
             npx cap add ios
           fi
           npx cap sync ios
+          node nativize-safe-area.mjs
 
           bash ./nativize-permissions.sh
 
+          node nativize-phone.mjs ios
 
       - name: Check app identity and version
         run: bash ./nativize-release-config.sh ios
@@ -147,6 +150,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             clean build
       - name: Compile for iOS Simulator (runnable in Xcode Simulator)
+        timeout-minutes: 30
         working-directory: ios/App
         run: |
           DEVICE=$(python3 - <<'PY'
@@ -178,6 +182,7 @@ jobs:
             clean build
           echo "$DEVICE" > DerivedDataSim/nativize-simulator-udid.txt
       - name: Smoke test iOS Simulator launch
+        timeout-minutes: 15
         working-directory: ios/App
         run: |
           APP_PATH=$(find DerivedDataSim/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' -type d | head -n 1)
@@ -329,7 +334,7 @@ jobs:
           rm -rf "nativize-downloads/Nativized iOS"
           mkdir -p "nativize-downloads/Nativized iOS/project"
           cp NATIVIZE_README.md "nativize-downloads/Nativized iOS/NATIVIZE_README.md"
-          rsync -a --exclude 'DerivedData' --exclude 'DerivedDataSim' ios "nativize-downloads/Nativized iOS/project/"
+          rsync -a --exclude 'DerivedData' --exclude 'DerivedDataSim' --exclude 'nativize-downloads' ios "nativize-downloads/Nativized iOS/project/"
           cp capacitor.config.* "nativize-downloads/Nativized iOS/project/"
       - name: Upload Nativized iOS
 
@@ -425,7 +430,7 @@ jobs:
       - name: Install deps + build web
         run: |
           npm ci --legacy-peer-deps || npm install --legacy-peer-deps
-          npm install --no-save --legacy-peer-deps typescript @capacitor/core@^8 @capacitor/cli@^8 @capacitor/ios@^8 @capacitor/android@^8 @capacitor/splash-screen@^8
+          npm install --save --package-lock=false --legacy-peer-deps typescript @capacitor/core@^8 @capacitor/cli@^8 @capacitor/ios@^8 @capacitor/android@^8 @capacitor/splash-screen@^8
           npm run build
       - name: Generate native projects (idempotent)
         run: |
@@ -434,8 +439,10 @@ jobs:
           bash ./nativize-patch-android.sh
 
           npx cap sync
+          node nativize-safe-area.mjs
           bash ./nativize-permissions.sh
 
+          node nativize-phone.mjs
 
           # iOS AdMob guard so the committed project doesn't crash on launch.
           PLIST=ios/App/App/Info.plist
