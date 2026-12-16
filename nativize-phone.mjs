@@ -105,10 +105,8 @@ import {execFileSync} from "node:child_process";
     }
   })(fs,execFileSync,{
   "keyboard": true,
-  "androidInsets": true,
   "recovery": true,
   "offline": true
 },[
-  "ios",
-  "android"
+  "ios"
 ]);

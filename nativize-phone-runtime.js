@@ -230,7 +230,6 @@
   else start();
 })({
   "keyboard": true,
-  "androidInsets": true,
   "recovery": true,
   "offline": true
 });

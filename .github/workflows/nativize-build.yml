@@ -15,6 +15,7 @@ concurrency:
 jobs:
   android:
     name: Android (.apk + .aab)
+    if: ${{ false }}  # Not part of this build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -435,8 +436,8 @@ jobs:
       - name: Generate native projects (idempotent)
         run: |
           if [ ! -f ios/App/App.xcodeproj/project.pbxproj ] && [ ! -f ios/App/Podfile ]; then rm -rf ios; npx cap add ios; fi
-          if [ ! -d android/app ]; then npx cap add android; fi
-          bash ./nativize-patch-android.sh
+
+
 
           npx cap sync
           node nativize-safe-area.mjs
