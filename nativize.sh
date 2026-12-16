@@ -37,7 +37,7 @@ bash ./nativize-patch-android.sh
 
 echo '==> Syncing web assets + native config'
 npx cap sync
-node nativize-safe-area.mjs
+
 
 
 echo '==> Applying native permissions'

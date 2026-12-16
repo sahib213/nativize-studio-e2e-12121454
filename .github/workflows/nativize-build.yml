@@ -113,7 +113,7 @@ jobs:
             npx cap add ios
           fi
           npx cap sync ios
-          node nativize-safe-area.mjs
+
 
           bash ./nativize-permissions.sh
 
@@ -440,7 +440,7 @@ jobs:
 
 
           npx cap sync
-          node nativize-safe-area.mjs
+
           bash ./nativize-permissions.sh
 
           node nativize-phone.mjs

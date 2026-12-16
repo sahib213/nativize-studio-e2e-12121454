@@ -6,7 +6,7 @@ VERSION='1.0.0'
 fail() { echo "::error title=$1::$2"; exit 1; }
 
 if [ "${1:-}" = ios ]; then
-  BUILD='7'
+  BUILD='8'
   PROJECT=ios/App/App.xcodeproj/project.pbxproj
   [ -f "$PROJECT" ] || fail 'iOS project' 'ios/App/App.xcodeproj was not found.'
   if ! grep -Fq "PRODUCT_BUNDLE_IDENTIFIER = $APP_ID;" "$PROJECT" && ! grep -Fq "PRODUCT_BUNDLE_IDENTIFIER = \"$APP_ID\";" "$PROJECT"; then
